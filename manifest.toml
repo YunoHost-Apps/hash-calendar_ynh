@@ -14,6 +14,7 @@ license = "MIT"
 demo = "https://hash-calendar.netlify.app"
 userdoc = "https://github.com/supunlakmal/hash-calendar?tab=readme-ov-file#json-bridge-jsonhtml"
 code = "https://github.com/supunlakmal/hash-calendar"
+fund = "https://www.buymeacoffee.com/supunlakmal"
 
 [integration]
 yunohost = ">= 11.2.30"

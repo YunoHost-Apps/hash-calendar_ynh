@@ -27,9 +27,14 @@ pushd "$install_dir"
     sed -i '/<h2>4\. Third-Party Requests<\/h2>/a \ \ \ \ \ \ <p>This self-hosted instance of hash-calendar does not perform any third-party requests.<\/p>' privacy.html
     ynh_replace --match="<li>Use browser privacy controls or blockers to limit analytics.</li>\n" --replace="" --file="privacy.html"
 
+    # Remove call to premium
+    sed -i '/<a/{:Loop;N;/\n\s*<\/a>/!bLoop;/Try Pro/d}' "index.html"
+    sed -i '/<script/{:Loop;N;/\n\s*<\/script>/!bLoop;/privos.js/d}' "index.html"
+
     # Replace upstream's home page by the instance's home page in all HTML files
-    find . -type f -name "*.html" -exec ynh_replace --match="https://hash-calendar.netlify.app" --replace="https://$domain$path" --file="{}" \;
+    find . -type f -name "*.html" -exec ynh_replace --match="https://hash-calendar.netlify.app" --replace="https://$domain$path" --file="{}" +
 popd
+
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
