@@ -26,7 +26,11 @@ pushd "$install_dir"
     sed -i '/<h2>4\. Third-Party Requests<\/h2>/,/<h2>5\. Encryption and Security<\/h2>/ { /<h2>4\. Third-Party Requests<\/h2>/! { /<h2>5\. Encryption and Security<\/h2>/!d } }' privacy.html  #remove all lines between headings 4 and 5, excluding headings
     sed -i '/<h2>4\. Third-Party Requests<\/h2>/a \ \ \ \ \ \ <p>This self-hosted instance of hash-calendar does not perform any third-party requests.<\/p>' privacy.html
     ynh_replace --match="<li>Use browser privacy controls or blockers to limit analytics.</li>\n" --replace="" --file="privacy.html"
+
+    # Replace upstream's home page by the instance's home page in all HTML files
+    find . -type f -name "*.html" -exec ynh_replace --match="https://hash-calendar.netlify.app" --replace="https://$domain$path" --file="{}" \;
 popd
+
 
 #=================================================
 # SYSTEM CONFIGURATION
